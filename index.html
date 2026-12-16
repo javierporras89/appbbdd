@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de tienda</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <aside class="lateral" id="lateral">
+    <div class="marca"><span class="logo">GT</span><span>Gestión<br><small>de tienda</small></span></div>
+    <nav id="menu" aria-label="Secciones"></nav>
+    <p class="pie">Los datos se guardan en este navegador</p>
+  </aside>
+  <div class="velo" id="velo"></div>
+
+  <main>
+    <header>
+      <button type="button" class="boton-menu" id="abrirMenu" aria-label="Abrir menú">☰</button>
+      <div>
+        <h1 id="titulo">Cargando…</h1>
+        <p id="subtitulo"></p>
+      </div>
+      <div id="acciones"></div>
+    </header>
+    <section id="contenido"><div class="cargando">Preparando la base de datos…</div></section>
+  </main>
+
+  <dialog id="dialogoFormulario">
+    <form id="formulario" novalidate>
+      <h2 id="tituloFormulario"></h2>
+      <div class="alerta" id="errorFormulario" role="alert" hidden></div>
+      <div id="campos"></div>
+      <div class="botones">
+        <button type="button" class="boton secundario" data-cerrar>Cancelar</button>
+        <button type="submit" class="boton">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialogoConfirmar">
+    <h2>Confirmar eliminación</h2>
+    <p id="textoConfirmar"></p>
+    <div class="botones">
+      <button type="button" class="boton secundario" id="noEliminar">Cancelar</button>
+      <button type="button" class="boton peligro" id="siEliminar">Eliminar</button>
+    </div>
+  </dialog>
+
+  <div id="avisos" aria-live="polite"></div>
+
+  <!-- sql.js con versión fija -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/modelo.js"></script>
+  <script src="js/vista.js"></script>
+  <script src="js/controlador.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
